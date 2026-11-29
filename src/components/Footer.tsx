@@ -1,5 +1,6 @@
-import { getBuildTime } from "../app/buildInfo.ts";
+import { getBuildTime } from '../app/buildInfo.ts';
 import type { MouseEventHandler } from 'react';
+import { SimpleAnalyticsBadge } from './SimpleAnalyticsBadge.tsx';
 
 export function Footer(props: {
 	onClick: () => void;
@@ -9,15 +10,20 @@ export function Footer(props: {
 }) {
 	return (
 		<>
-			<footer className="m-3 flex gap-4 justify-center text-sm mt-auto">
-				<span>{getBuildTime()}</span>
-				<button
-					className="underline cursor-pointer"
-					onClick={props.onClick}
-				>
-					Privacy
-				</button>
+			<footer className="m-3 flex flex-col items-center gap-2 text-sm mt-auto">
+				<div className="flex gap-4 justify-center">
+					<span>{getBuildTime()}</span>
+					<button
+						className="underline cursor-pointer"
+						onClick={props.onClick}
+					>
+						Privacy
+					</button>
+				</div>
+
+				<SimpleAnalyticsBadge />
 			</footer>
+
 			{props.open && (
 				<div
 					className="fixed inset-0 bg-black/40 flex items-center justify-center"
@@ -32,6 +38,7 @@ export function Footer(props: {
 							<a
 								href="https://www.simpleanalytics.com/"
 								target="_blank"
+								rel="noopener noreferrer"
 							>
 								Simple Analytics
 							</a>{' '}
