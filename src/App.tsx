@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Header } from "./components/Header.tsx";
+import { SimpleAnalyticsScript } from "./components/SimpleAnalyticsScript.tsx";
 import { HomeContext } from "./app/HomeContext.tsx";
 import { lazy, Suspense, useCallback, useMemo } from "react";
 import HomePage from "./pages/HomePage.tsx";
@@ -16,6 +17,7 @@ function App() {
 
 	return (
 		<HomeContext.Provider value={homeContextValue}>
+			<SimpleAnalyticsScript />
 			<BrowserRouter>
 				<Header />
 				<Suspense fallback={<div></div>}>
