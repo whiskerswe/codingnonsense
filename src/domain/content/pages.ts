@@ -10,22 +10,20 @@ import { PageAttributesSchema } from "../models/page_attributes.ts";
 import { resolveTextWithParams } from "./text/textResolver.ts";
 
 
-export async function getPage( id: string ):  Promise<Page | null>{
+export function getPage(id: string): Page | null {
 	const raw = getRawPage(id);
 	if (!raw) {
 		return null;
 	}
-	
+
 	const parsed = parseMarkdown(raw);
 	const attributes = validateAttributes(parsed.attributes);
 	const body = resolveTextWithParams(parsed.body, attributes.parameters);
-	const image = attributes.image
-		? resolveImage(attributes.image)
-		: undefined;
+	const image = attributes.image ? resolveImage(attributes.image) : undefined;
 	return buildPage({
 		...attributes,
 		body,
-		image
+		image,
 	});
 }
 

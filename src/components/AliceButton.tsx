@@ -1,11 +1,11 @@
-import * as React from "react";
+import * as React from 'react';
 
 interface AliceButtonProps {
 	onClick?: () => void;
 	children: React.ReactNode;
 }
 
-export function AliceButton( {onClick, children}: AliceButtonProps ) {
+export function AliceButton({ onClick, children }: Readonly<AliceButtonProps>) {
 	return (
 		<div className="flex justify-center">
 			<button

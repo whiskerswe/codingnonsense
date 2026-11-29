@@ -22,7 +22,7 @@ const notFound = parseExpectedPage(rawNotFound);
 
 describe("getPage", () => {
 	it("returns the mapped start page", async () => {
-		const page = await getPage("start");
+		const page = getPage("start");
 		if (!page) {
 			throw new Error("Expected page to exist");
 		}
@@ -34,7 +34,7 @@ describe("getPage", () => {
 	});
 	
 	it("returns the mapped about page", async () => {
-		const page = await getPage("about");
+		const page = getPage("about");
 		if (!page) {
 			throw new Error("Expected page to exist");
 		}
@@ -46,7 +46,7 @@ describe("getPage", () => {
 	});
 
 	it("returns the mapped not found page", async () => {
-		const page = await getPage("not_found");
+		const page = getPage("not_found");
 		if (!page) {
 			throw new Error("Expected page to exist");
 		}
@@ -58,7 +58,7 @@ describe("getPage", () => {
 	});
 	
 	it("falls back to start page for unknown ids", async () => {
-		const page = await getPage("unknown-page");
+		const page = getPage("unknown-page");
 		expect(page).toBeNull();
 	});
 });

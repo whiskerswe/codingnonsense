@@ -26,12 +26,12 @@ export function Header()  {
 		};
 	}, []);
 	
-	function goHome() {
-		if (location.pathname !== "/") {
-			navigate("/");
+		function goHome() {
+			if (location.pathname !== "/") {
+				void navigate("/");
+			}
+			home.resetHome();
 		}
-		home.resetHome();
-	}
 	
 	return (
 		<header className="flex justify-between border-b border-gray-600">

@@ -44,16 +44,16 @@ export default function StoryPage() {
 		return null;
 	}
 	
-	if (!chapter || !chapter.body) {
+	if (!chapter?.body) {
 		return <Navigate to="/not-found" replace/>;
 	}
 	
 	function handleClick() {
 		if (engine.canAdvance()) {
 			const nextId = `book${engine.nextChapter()}`;
-			navigate(`/chapter/${nextId}`);
+			void navigate(`/chapter/${nextId}`);
 		} else {
-			navigate("/end");
+			void navigate("/end");
 		}
 	}
 	

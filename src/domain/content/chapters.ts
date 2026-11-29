@@ -44,7 +44,7 @@ async function getRawChapter(id: string): Promise<string | null> {
 	const result = await loader();
 
 	if (typeof result !== 'string') {
-		throw new Error(`Chapter ${id} did not return a string`);
+		throw new TypeError(`Chapter ${id} did not return a string`);
 	}
 
 	return result;

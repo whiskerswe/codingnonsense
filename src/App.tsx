@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Header } from "./components/Header.tsx";
 import { HomeContext } from "./app/HomeContext.tsx";
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useCallback, useMemo } from "react";
 import HomePage from "./pages/HomePage.tsx";
 import EndPage from "./pages/EndPage.tsx";
 
@@ -10,12 +10,12 @@ const StoryPage = lazy(() => import("./pages/StoryPage"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 
 function App() {
-	
-	function resetHome() {
-	}
-	
+
+	const resetHome = useCallback(() => undefined, []);
+	const homeContextValue = useMemo(() => ({ resetHome }), [resetHome]);
+
 	return (
-		<HomeContext.Provider value={{ resetHome }}>
+		<HomeContext.Provider value={homeContextValue}>
 			<BrowserRouter>
 				<Header />
 				<Suspense fallback={<div></div>}>
