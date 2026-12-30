@@ -56,7 +56,8 @@ locals {
     "s3:DeleteObject",
     "s3:DeleteBucket",
     "s3:DeleteBucketPolicy",
-    "s3:DeleteBucketWebsite"
+    "s3:DeleteBucketWebsite",
+    "s3:PutBucketPolicy"
   ]
   terraform_dynamodb_actions = [
     "dynamodb:DescribeTable",
@@ -77,7 +78,21 @@ locals {
     "cloudfront:UpdateDistribution",
     "cloudfront:DeleteDistribution",
     "cloudfront:TagResource",
-    "cloudfront:UntagResource"
+    "cloudfront:UntagResource",
+    "cloudfront:CreateOriginAccessControl",
+    "cloudfront:GetOriginAccessControl",
+    "cloudfront:GetOriginAccessControlConfig",
+    "cloudfront:UpdateOriginAccessControl",
+    "cloudfront:DeleteOriginAccessControl",
+    "cloudfront:ListOriginAccessControls",
+    "cloudfront:ListCachePolicies",
+    "cloudfront:GetCachePolicy",
+    "cloudfront:CreateFunction",
+    "cloudfront:DescribeFunction",
+    "cloudfront:GetFunction",
+    "cloudfront:UpdateFunction",
+    "cloudfront:PublishFunction",
+    "cloudfront:DeleteFunction"
   ]
   terraform_acm_actions = [
     "acm:DescribeCertificate",
@@ -111,6 +126,16 @@ locals {
     "iam:AttachUserPolicy",
     "iam:DetachUserPolicy",
     "iam:DeletePolicyVersion",
-    "iam:DeletePolicy"
+    "iam:DeletePolicy",
+    "iam:CreateRole",
+    "iam:GetRole",
+    "iam:DeleteRole",
+    "iam:UpdateAssumeRolePolicy",
+    "iam:PutRolePolicy",
+    "iam:GetRolePolicy",
+    "iam:DeleteRolePolicy",
+    "iam:ListRolePolicies",
+    "iam:ListAttachedRolePolicies",
+    "iam:ListInstanceProfilesForRole",
   ]
 }
